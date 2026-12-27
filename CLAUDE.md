@@ -10,5 +10,8 @@ Antes de cambiar algo, lee:
 
 Comandos: `npm run dev`, `npm test`, `npm run build`.
 
+Publicación: cada subida a `main` corre pruebas, compila y publica en
+https://davidjorge.github.io/juegos-familia/ (`.github/workflows/publicar.yml`).
+
 Al terminar trabajo en un juego, actualiza su `plan.md` y, si cambió el
 comportamiento, su `spec.md`. Documentación y textos de la app en español.

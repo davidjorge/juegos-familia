@@ -43,9 +43,10 @@ Objetivo: los cinco temas y las cinco edades.
 - [x] Álbum de calcomanías (plataforma)
 - [x] Voces con la voz del dispositivo
 - [x] Respaldo: exportar e importar (plataforma)
-- [ ] Publicar en hosting con HTTPS
+- [x] Publicar en hosting con HTTPS: GitHub Pages, https://davidjorge.github.io/juegos-familia/ (se publica sola con cada subida a `main`)
 
 ## Validación pendiente
+- [ ] Instalar en el iPad desde la dirección publicada y probar sin conexión
 - [ ] Probar en iPad con los niños: tamaños, velocidad y dificultad de cada edad
 - [ ] Probar la voz en iPad (depende de las voces instaladas)
 - [ ] Probar exportar respaldo en iPad (hoja de compartir)
