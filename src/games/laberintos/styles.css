@@ -1,0 +1,442 @@
+/* Laberintos: todas las clases llevan el prefijo lab- */
+
+.lab-setup {
+  gap: clamp(12px, 2.4vh, 24px);
+}
+
+.lab-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(10px, 1.8vw, 20px);
+  /* Cinco opciones por fila: diez personajes caben en dos filas. */
+  max-width: calc(5 * var(--lab-choice) + 4 * clamp(10px, 1.8vw, 20px));
+}
+
+.lab-setup {
+  --lab-choice: clamp(68px, min(9.5vw, 12.5vh), 104px);
+}
+
+.lab-choice {
+  width: var(--lab-choice);
+  height: var(--lab-choice);
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 5px solid transparent;
+  box-shadow: 0 5px 0 var(--shadow);
+  transition: transform 0.12s;
+}
+.lab-choice .svg {
+  width: 78%;
+  height: 78%;
+}
+.lab-choice.selected {
+  border-color: var(--primary);
+  transform: scale(1.1);
+}
+.lab-age {
+  font-size: calc(var(--lab-choice) * 0.56);
+  color: var(--primary-dark);
+}
+
+.lab-play-btn {
+  width: calc(var(--lab-choice) * 1.25);
+  height: calc(var(--lab-choice) * 1.25);
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--go);
+  box-shadow: 0 9px 0 var(--go-dark);
+  animation: lab-pulse 1.6s ease-in-out infinite;
+}
+.lab-play-btn .svg {
+  width: 62%;
+  height: 62%;
+}
+.lab-play-btn:active {
+  transform: translateY(6px);
+  box-shadow: 0 3px 0 var(--go-dark);
+  animation: none;
+}
+
+.lab-setup-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.lab-create-btn {
+  color: var(--primary-dark);
+}
+
+/* ---------- Mapa ---------- */
+
+.lab-map-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lab-map-who .svg {
+  width: 72px;
+  height: 72px;
+}
+.lab-age-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  color: #fff;
+  background: var(--primary);
+}
+
+.lab-nodes {
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+  gap: clamp(16px, 3.2vw, 40px);
+}
+.lab-node {
+  position: relative;
+  width: clamp(76px, 10.5vw, 116px);
+  height: clamp(76px, 10.5vw, 116px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--theme);
+  box-shadow: 0 7px 0 var(--shadow);
+}
+.lab-node > .svg {
+  width: 54%;
+  height: 54%;
+}
+.lab-node:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 var(--shadow);
+}
+.lab-node.locked {
+  background: #e3d6b4;
+  color: #c2b28a;
+  box-shadow: none;
+}
+.lab-node.current {
+  animation: lab-pulse 1.4s ease-in-out infinite;
+  outline: 6px solid #fff;
+}
+.lab-node .lab-node-bonus {
+  right: auto !important;
+  left: -12px;
+  color: #ff7043 !important;
+}
+.lab-node .lab-node-star {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 46%;
+  height: 46%;
+  color: #ffc107;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.2));
+}
+
+/* ---------- Partida ---------- */
+
+.lab-play {
+  position: absolute;
+  inset: 0;
+}
+.lab-play canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.lab-win {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: rgba(255, 244, 214, 0.55);
+  animation: lab-fade 0.3s ease-out;
+}
+.lab-win-stars {
+  display: flex;
+  align-items: center;
+}
+.lab-win-bonus {
+  color: #ff7043 !important;
+  animation-delay: 0.25s !important;
+  animation-fill-mode: backwards !important;
+}
+.lab-win-sticker {
+  width: 120px;
+  height: 120px;
+  border-radius: 28px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 6px dashed var(--primary);
+  rotate: -6deg;
+  animation: lab-pop 0.6s 0.4s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+}
+.lab-win-sticker .svg {
+  width: 78%;
+  height: 78%;
+}
+.lab-win-star {
+  width: clamp(130px, 20vw, 210px);
+  height: clamp(130px, 20vw, 210px);
+  color: #ffc107;
+  filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.15));
+  animation: lab-pop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.lab-win-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.lab-win-actions .lab-next {
+  width: 120px;
+  height: 120px;
+  color: #fff;
+  background: var(--go);
+  box-shadow: 0 8px 0 var(--go-dark);
+  animation: lab-pulse 1.4s ease-in-out infinite;
+}
+.lab-win-actions .lab-next .svg {
+  width: 64px;
+  height: 64px;
+}
+
+@keyframes lab-pulse {
+  50% {
+    scale: 1.08;
+  }
+}
+@keyframes lab-pop {
+  from {
+    transform: scale(0) rotate(-40deg);
+  }
+}
+@keyframes lab-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Programar con flechas ---------- */
+
+.lab-code {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(255, 255, 255, 0.4);
+}
+.lab-code-seq {
+  display: flex;
+  gap: 6px;
+}
+.lab-code-slot {
+  width: clamp(36px, 5.4vw, 54px);
+  height: clamp(36px, 5.4vw, 54px);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.55);
+  color: #fff;
+}
+.lab-code-slot .svg {
+  width: 70%;
+  height: 70%;
+}
+.lab-code-slot.filled {
+  background: var(--primary);
+}
+.lab-code-slot.active {
+  background: var(--go);
+  scale: 1.18;
+}
+.lab-code-slot.failed {
+  background: #e5484d;
+  animation: lab-shake 0.4s;
+}
+.lab-code-keys {
+  display: flex;
+  gap: 14px;
+}
+.lab-code-key {
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 6px 0 var(--shadow);
+}
+.lab-code-key .svg {
+  width: 56%;
+  height: 56%;
+}
+.lab-code-key:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--shadow);
+}
+.lab-code-key:disabled {
+  opacity: 0.45;
+}
+.lab-code-erase {
+  margin-left: 18px;
+  color: #e5484d;
+}
+.lab-code-run {
+  color: #fff;
+  background: var(--go);
+  box-shadow: 0 6px 0 var(--go-dark);
+}
+
+/* ---------- Crear ---------- */
+
+.lab-created {
+  justify-content: flex-start;
+  overflow-y: auto;
+  padding-top: 112px;
+}
+.lab-created-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 22px;
+  width: min(1000px, 100%);
+  padding-bottom: 24px;
+}
+.lab-card {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 28px;
+  box-shadow: 0 7px 0 var(--shadow);
+}
+.lab-card-new {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--go);
+  box-shadow: 0 7px 0 var(--go-dark);
+}
+.lab-card-new .svg {
+  width: 42%;
+  height: 42%;
+}
+.lab-card-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 28px;
+}
+.lab-card-play .svg {
+  width: 82%;
+  height: 82%;
+}
+.lab-card-author {
+  position: absolute;
+  left: -8px;
+  bottom: -8px;
+}
+.lab-card-delete {
+  position: absolute;
+  right: -8px;
+  top: -8px;
+}
+.lab-card-delete .icon-btn {
+  width: 48px;
+  height: 48px;
+  box-shadow: 0 3px 0 var(--shadow);
+}
+.lab-card-delete .icon-btn .svg {
+  width: 24px;
+  height: 24px;
+}
+.lab-editor-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.lab-editor-actions .lab-next {
+  color: #fff;
+  background: var(--go);
+  box-shadow: 0 5px 0 var(--go-dark);
+}
+.lab-editor-actions .lab-next.disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Barra de herramientas del editor */
+.lab-tools {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.lab-tool {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 6px 0 var(--shadow);
+}
+.lab-tool .svg {
+  width: 66%;
+  height: 66%;
+}
+.lab-tool.active {
+  outline: 6px solid var(--go);
+  outline-offset: 2px;
+  transform: translateY(-6px);
+}
+.lab-tool.off .svg {
+  opacity: 0.3;
+}
+.lab-tool-size {
+  margin-left: 18px;
+  align-content: center;
+  font-weight: 800;
+  font-size: 15px;
+}
+.lab-tool-size .svg {
+  width: 34px;
+  height: 34px;
+}
+
+@keyframes lab-shake {
+  25% {
+    translate: -5px 0;
+  }
+  75% {
+    translate: 5px 0;
+  }
+}
